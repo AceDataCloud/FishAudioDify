@@ -8,7 +8,13 @@ Turn text into speech, with tools for choosing saved voices and retrieving the f
 
 ## 1. Install
 
-Install [Fish Audio](https://marketplace.dify.ai/plugin/acedatacloud/fish) from Dify Marketplace. For a local install, download the `.difypkg` from [GitHub Releases](https://github.com/AceDataCloud/FishAudioDify/releases/latest) and choose **Plugins → Install Plugins → Local Package** if your workspace supports local packages.
+### Install from Dify Marketplace
+
+Open [Fish Audio](https://marketplace.dify.ai/plugin/acedatacloud/fish) in Dify Marketplace, select **Install**, and choose your workspace.
+
+### Install a local package
+
+If your workspace allows local packages, download the `.difypkg` from [GitHub Releases](https://github.com/AceDataCloud/FishAudioDify/releases/latest). In Dify, choose **Plugins → Install Plugins → Local Package** and upload the file.
 
 The plugin needs outbound HTTPS access to `api.acedata.cloud`.
 
