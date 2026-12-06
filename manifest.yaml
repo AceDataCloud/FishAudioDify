@@ -1,11 +1,11 @@
-version: 0.0.6
+version: 0.0.7
 type: plugin
 author: acedatacloud
 name: fish
 label:
   en_US: Fish Audio
   ja_JP: Fish Audio
-  zh_Hans: Fish 语音
+  zh_Hans: Fish Audio
   pt_BR: Fish Audio
 description:
   en_US: Synthesize speech audio with the Ace Data Cloud Fish Audio API.
