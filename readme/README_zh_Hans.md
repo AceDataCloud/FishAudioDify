@@ -2,7 +2,9 @@
 
 将文字转为语音，支持选择已有声音并查询完成的音频。
 
-[English](https://github.com/AceDataCloud/FishAudioDify/blob/main/README.md) · [服务和价格](https://platform.acedata.cloud/services/caf99abc-ddcf-4714-b2a5-862d9b469509?utm_source=dify&utm_medium=referral&utm_campaign=evergreen) · [下载工作流](https://raw.githubusercontent.com/AceDataCloud/FishAudioDify/main/docs/quickstart.dify.yml)
+[English](https://github.com/AceDataCloud/FishAudioDify/blob/main/README.md) · [服务和价格](https://platform.acedata.cloud/services/caf99abc-ddcf-4714-b2a5-862d9b469509?utm_source=dify&utm_medium=referral&utm_campaign=evergreen)
+
+> **第一次生成音频**：安装插件并配置 Ace API Key，在 Studio [导入示例工作流](https://raw.githubusercontent.com/AceDataCloud/FishAudioDify/v0.1.2/docs/quickstart.dify.yml)，选择凭据并点击 **Test Run**。打开 `media_urls` 里的音频链接。任务进行中时，用原 `task_id` 查询。
 
 ## 1. 安装插件
 
@@ -116,8 +118,6 @@ Hello. This is the Ace Data Cloud Dify integration test.
 | 429 限流 | 稍后再试并降低并发；不要打开付费生成的自动重试。 |
 | 超时、5xx、任务失败 | 先看原任务与请求历史，再决定是否重提；联系支持只提供 task_id/trace_id，不提供 Key。 |
 | 链接打不开 | 先确认任务最终成功，再检查 Dify 服务器/浏览器是否能访问返回的链接。 |
-
-[下载可导入工作流](https://github.com/AceDataCloud/FishAudioDify/raw/refs/heads/main/docs/quickstart.dify.yml)。在 Studio 导入后配置自己的凭据；文件不含任何 Key。
 
 ## 隐私、费用与支持
 
