@@ -64,13 +64,13 @@ Dify 只粘贴复制出的 Token 字符串，不加 `Bearer `、引号或截图�
 Hello. This is the Ace Data Cloud Dify integration test.
 ```
 
-使用 **Fish Generate Audio**，模型 `s2-pro`、格式 MP3，填写下方文本。要选已有音色，先用 **Fish Search Voices** 获取有权使用的音色 ID，再填入 **Reference ID**。克隆或参考语音需要素材授权和准确转写文本。
+首次运行时，将 **音色 ID** 和 **参考样本** 留空即可使用默认声音。要用已有音色，先通过 **Fish 查询音色** 找到有权使用的音色，再把 ID 填入 **音色 ID**。要单次使用一段授权录音，只填 **参考样本**，输入仅含一条录音的 JSON 数组，`audio` 填公开 HTTPS 地址，`text` 填准确逐字稿。
 
 ![填写实际参数](https://raw.githubusercontent.com/AceDataCloud/FishAudioDify/8edabe75519990dd5c1165b37a3f5e7dd6f9db7e/_assets/tutorial/03-configure.png)
 
 ## 5. 绑定同一个任务并等待结果
 
-选中 **Fish Audio Retrieve Task**。在 **Task ID（任务 ID）**框点击变量选择器（或输入 `/`），选择 **Fish Audio → task_id**。必须选生成节点的输出变量，不能把变量名称作为普通文字输入。**Wait up to seconds（最长等待秒数）**填 `240`，本例 Trace ID 留空。
+选中 **Fish Audio Retrieve Task**。在 **Task ID（任务 ID）**框点击变量选择器（或输入 `/`），选择 **Fish Audio → task_id**。必须选生成节点的输出变量，不能把变量名称作为普通文字输入。**最长等待秒数**填 `240`，查询时使用生成节点返回的任务 ID。
 
 ![选择生成节点的task_id变量](https://raw.githubusercontent.com/AceDataCloud/FishAudioDify/8edabe75519990dd5c1165b37a3f5e7dd6f9db7e/_assets/tutorial/04-task-id.png)
 

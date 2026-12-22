@@ -539,4 +539,6 @@ def adapt_parameters(tool: str, params: dict[str, Any], endpoint: dict[str, Any]
 def finalize_payload(
     tool: str, body: dict[str, Any], values: dict[str, Any], endpoint: dict[str, Any]
 ) -> dict[str, Any]:
+    if tool == "fish_generate_audio" and "reference_id" in body and "references" in body:
+        raise ValueError("Choose either Voice ID (reference_id) or References (references).")
     return body

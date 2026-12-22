@@ -64,13 +64,13 @@ Select **Fish Generate Audio** and set these fields. Leave unmentioned optional 
 Hello. This is the Ace Data Cloud Dify integration test.
 ```
 
-Use **Fish Generate Audio** with `s2-pro`, MP3 and the text below. To choose a saved voice, first use **Fish Search Voices** and copy an authorized voice ID into **Reference ID**. Cloning/reference voices requires permission to use the source audio and its transcript.
+Leave **Voice ID** and **References** empty to use the default voice. To use a saved voice, find it with **Fish Search Voices** and enter its ID in **Voice ID**. For a one-time reference, fill only **References** with a JSON array containing one recording you have permission to use, including its public HTTPS URL in `audio` and its exact transcript in `text`.
 
 ![Fill the generation or search parameters](https://raw.githubusercontent.com/AceDataCloud/FishAudioDify/8edabe75519990dd5c1165b37a3f5e7dd6f9db7e/_assets/tutorial/03-configure.png)
 
 ## 5. Wait for the same task and map the result
 
-Select **Fish Audio Retrieve Task**. In **Task ID**, click the variable picker (or type `/`) and choose **Fish Audio → task_id**. It must be the output variable from the generation node, not its name typed as plain text. Set **Wait up to seconds** to `240`; leave Trace ID empty for this example.
+Select **Fish Audio Retrieve Task**. In **Task ID**, click the variable picker (or type `/`) and choose **Fish Audio → task_id**. It must be the output variable from the generation node, not its name typed as plain text. Set **Wait up to seconds** to `240`. The lookup uses the original task ID.
 
 ![Task ID variable binding](https://raw.githubusercontent.com/AceDataCloud/FishAudioDify/8edabe75519990dd5c1165b37a3f5e7dd6f9db7e/_assets/tutorial/04-task-id.png)
 

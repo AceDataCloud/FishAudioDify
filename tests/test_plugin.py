@@ -172,6 +172,42 @@ def test_invalid_values_fail_before_network(monkeypatch):
         api.coerce("not-json", "content", {"type": "array", "items": {"type": "object"}})
 
 
+@pytest.mark.parametrize("voice_id", ["saved", '["speaker-a", "speaker-b"]'])
+def test_tts_conflicting_voice_inputs_fail_before_dispatch(monkeypatch, voice_id):
+    monkeypatch.setattr(requests, "request", lambda *a, **k: pytest.fail("unexpected dispatch"))
+    with pytest.raises(ValueError, match=r"Voice ID .*References"):
+        Client("fixture").invoke(
+            "fish_generate_audio",
+            {
+                "text": "Test",
+                "reference_id": voice_id,
+                "references": '[{"audio":"https://example.invalid/voice.mp3","text":"Test"}]',
+            },
+        )
+
+
+@pytest.mark.parametrize(
+    ("voice_id", "references", "expected"),
+    [
+        ("", None, {}),
+        ("saved", "", {"reference_id": "saved"}),
+        ('["a", "b"]', None, {"reference_id": ["a", "b"]}),
+        (
+            "",
+            '[{"audio":"https://example.invalid/voice.mp3","text":"Test"}]',
+            {"references": [{"audio": "https://example.invalid/voice.mp3", "text": "Test"}]},
+        ),
+    ],
+)
+def test_tts_valid_voice_choices_preserve_wire_payload(voice_id, references, expected):
+    _, _, body, _, headers, _, _ = Client("fixture").prepare(
+        "fish_generate_audio",
+        {"text": "Test", "reference_id": voice_id, "references": references},
+    )
+    assert body == {"text": "Test", "format": "mp3", "async": True, **expected}
+    assert headers == {"model": "s2-pro"}
+
+
 def test_batch_preserves_individual_states(monkeypatch):
     name = next((k for k, v in ENDPOINTS.items() if v.get("operation") == "batch"), None)
     if not name:
