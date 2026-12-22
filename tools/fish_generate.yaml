@@ -31,12 +31,10 @@ parameters:
     en_US: Voice ID
     zh_Hans: 音色 ID
   human_description:
-    en_US: Optional public voice ID from Search voices; omit to use the service default.
-      Enter a JSON array or object where applicable.
-    zh_Hans: 已保存或公共声音的模型 ID；单说话人传字符串，多说话人可传字符串数组。不能与 `references` 同时使用。 数组或对象请使用 JSON
-      格式。
-  llm_description: Optional public voice ID from Search voices; omit to use the service
-    default. Enter a JSON array or object where applicable.
+    en_US: Enter a saved voice ID or a JSON array of voice IDs for multiple speakers.
+      Leave References empty when using Voice ID.
+    zh_Hans: 输入已有音色 ID，多说话人可填音色 ID 的 JSON 数组。使用音色 ID 时将参考样本留空。
+  llm_description: Use a saved voice ID or a JSON array of IDs. Omit references when using reference_id.
 - name: format
   type: select
   required: false
@@ -214,11 +212,11 @@ parameters:
     en_US: References
     zh_Hans: 参考样本
   human_description:
-    en_US: Set references for this operation. Enter a JSON array or object where applicable.
-    zh_Hans: 一次性即时声音克隆的参考样本。仅支持一个样本，须同时提供 HTTPS 音频 URL `audio` 和准确逐字稿 `text`；不能与 `reference_id`
-      同时使用。 数组或对象请使用 JSON 格式。
-  llm_description: Set references for this operation. Enter a JSON array or object
-    where applicable.
+    en_US: Enter a JSON array with one authorized recording. Set audio to its public
+      HTTPS URL and text to its exact transcript. Leave Voice ID empty.
+    zh_Hans: 输入仅含一条已获授权录音的 JSON 数组。audio 填公开 HTTPS 地址，text 填准确逐字稿，并将音色 ID 留空。
+  llm_description: For a one-time voice reference, pass one audio URL and its exact
+    transcript in a JSON array. Omit reference_id when using references.
 - name: callback_url
   type: string
   required: false
